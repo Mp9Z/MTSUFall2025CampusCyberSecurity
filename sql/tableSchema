@@ -1,0 +1,28 @@
+CREATE DATABASE CYBERCAMPUS;
+
+USE CYBERCAMPUS;
+
+CREATE TABLE USERS (
+    student_id VARCHAR(25) PRIMARY KEY,
+    name CHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    school_name VARCHAR(100) NOT NULL,
+    date_joined TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+
+
+CREATE VIEW USERS_MTSU AS
+    -- email domain to verify MTSU Students --
+    SELECT * FROM USERS 
+    WHERE LOWER(SUBSTRING_INDEX(email,'@',-1))
+    LIKE '%mtsu.edu';
+
+
+CREATE VIEW USERS_NON_MTSU AS
+    -- email domain to verify non-MTSU Students --
+    SELECT * FROM USERS 
+    WHERE LOWER(SUBSTRING_INDEX(email, '@', -1)) 
+    NOT LIKE '%mtsu.edu';
+
