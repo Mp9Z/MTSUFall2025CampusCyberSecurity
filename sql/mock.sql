@@ -2,7 +2,7 @@
 
 --- THERE IS NO DATA AS OF NOW ---
 
-USE CYBERCAMPUS;
+USE DATABASE CYBERCAMPUS;
 
 INSERT INTO USERS(student_id, email, password_hash, school_name) VALUES
     ('', '', '', '', ''),

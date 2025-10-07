@@ -1,25 +1,6 @@
-CREATE DATABASE CYBERCAMPUS;
+USE DATABASE CYBERCAMPUS;
 
-USE CYBERCAMPUS;
-
-DROP VIEW IF EXISTS USERS_MTSU;
-DROP VIEW IF EXISTS USERS_NON_MTSU;
-
-
--- Table to store institutions (universities and companies)
-CREATE TABLE INSTITUTIONS (
-    institution_id INT PRIMARY KEY AUTO_INCREMENT,
-    institution_name VARCHAR(255) NOT NULL,
-    institution_type ENUM('university', 'company') NOT NULL
-);
-
--- Domains -> handles multiple email domains
-CREATE TABLE INSTITUTION_DOMAINS(
-    domain_id INT PRIMARY KEY AUTO_INCREMENT,
-    institution_id INT NOT NULL,
-    domain VARCHAR(255) NOT NULL UNIQUE,
-    FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id)
-);
+DROP TABLE IF EXISTS USERS;
 
 CREATE TABLE USERS (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -29,64 +10,19 @@ CREATE TABLE USERS (
         GENERATED ALWAYS AS (LOWER(SUBSTRING_INDEX(email,'@',-1))) STORED,
     password_hash VARCHAR(255) NOT NULL,
     school_name VARCHAR(100) NOT NULL,
-    institution_id INT,
+    institution_id INT NOT NULL,
     date_joined TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id),
+    FOREIGN KEY (institution_id, student_id) REFERENCES INSTITUTION_IDS(institution_id, student_id),
+    FOREIGN KEY (institution_id, email_domain) REFERENCES INSTITUTION_DOMAINS(institution_id, domain),
+    UNIQUE (institution_id, student_id), -- ensures one student id is unique at an institution, but can be used at different institutions
     CHECK(email LIKE '%@%')
 
 );
-
-CREATE TABLE INSTITUTION_IDS(
-    institution_id INT NOT NULL,
-    student_id VARCHAR(50) NOT NULL,
-    PRIMARY KEY (institution_id, student_id),
-    FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id)
-);
-
-
-
--- Table for MTSU Users -> stores MTSU specific student info
-CREATE TABLE USERS_MTSU(
-    user_id INT NOT NULL PRIMARY KEY,
-    institution_id INT NOT NULL,
-    mtsu_student_number VARCHAR(50) NOT NULL UNIQUE,
-    student_id VARCHAR(50) GENERATED ALWAYS AS (mtsu_student_number) STORED,
-    -- one row per student
-   
-    UNIQUE KEY mt_uq_student (institution_id, student_id),
-    FOREIGN KEY (user_id) REFERENCES USERS(user_id),
-    FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id),
-    FOREIGN KEY (institution_id, student_id) REFERENCES INSTITUTION_IDS(institution_id, student_id)
-);
-
-
-CREATE TABLE NON_MTSU_USERS(
-    user_id INT NOT NULL,
-    institution_id INT NOT NULL,
-    student_id VARCHAR(50) NOT NULL,
-    PRIMARY KEY (user_id, institution_id),
-    UNIQUE KEY uq_student (institution_id, student_id),
-    FOREIGN KEY (user_id) REFERENCES USERS(user_id),
-    FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id),
-    FOREIGN KEY (institution_id, student_id) REFERENCES INSTITUTION_IDS(institution_id, student_id)
-
-);
-
-CREATE TABLE UNIVERSITY_COLORS(
-    color_id INT PRIMARY KEY AUTO_INCREMENT,
-    institution_id INT NOT NULL,
-    primary_color_hex CHAR(7) NOT NULL,   -- RRGGBB format
-    secondary_color_hex CHAR(7) NOT NULL,
-    FOREIGN KEY (institution_id) REFERENCES INSTITUTIONS(institution_id),
-
-    CHECK(primary_color_hex REGEXP '^#[0-9A-Fa-f]{6}$'),
-    CHECK(secondary_color_hex REGEXP '^#[0-9A-Fa-f]{6}$')
-);
-
-CREATE TABLE COMPANY(
-    company_id INT PRIMARY KEY AUTO_INCREMENT,
-    company_name VARCHAR(255) NOT NULL,
-    company_email VARCHAR(255) NOT NULL UNIQUE
-
-);
+// Makes sure user email matches institution_id
+ALTER TABLE USERS
+    FOREIGN KEY (institution_id, email_domain) 
+    REFERENCES INSTITUTION_DOMAINS(institution_id, domain)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
 
