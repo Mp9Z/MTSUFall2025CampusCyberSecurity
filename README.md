@@ -49,6 +49,17 @@ Terminal 2 → run the React client
 ```
 npm run dev
 ```
+open third terminal
+
+cd sql
+mysql -u root -p
+SOURCE tableSchema.sql;
+SOURCE mock.sql;
+SHOW DATABASES;
+USE CYBERCAMPUS;
+SHOW TABLES;
+SELECT * FROM STUDENT_INSTITUTIONS;
+
 Visit the app in your browser:
 
 http://localhost:5173
