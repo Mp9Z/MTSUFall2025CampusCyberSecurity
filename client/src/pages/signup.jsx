@@ -42,14 +42,14 @@ export default function Signup(){
     if (password !== confirm) return setError('Passwords do not match.')
     try{
       setLoading(true)
-      const res = await fetch('/api/auth/signup', {
+      const res = await fetch('http://127.0.0.1:5000/api/auth/signup', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({
           email,
           password,
-          fullName,
-          school: institutionName,     // backend expects "school" from our earlier examples
+          name: fullName,
+          institutionName,     // backend expects "school" from our earlier examples
           institutionId
         }),
       })
