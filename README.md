@@ -107,3 +107,31 @@ git pull origin main
 git branch -d your-feature-branch              # delete local branch
 git push origin --delete your-feature-branch   # delete remote branch
 ```
+
+
+
+## 🚀 Getting Started with DB Locally
+
+### Step1
+
+Copy .envexample -> a new .env file in same location and replace username and password with your local mysql user and pass
+
+### Step2
+
+Run start.sql, tableSchema.sql, and inset data(run querries) for mock.sql
+
+
+### step3
+
+Run as normal with Getting Started Commands
+TIP: (Make sure your run virtual environment before running server)
+
+### step4
+Register with your email, name, and choose and existing institution from Institution Table
+
+
+### step5
+
+Login and everything should work 
+
+
