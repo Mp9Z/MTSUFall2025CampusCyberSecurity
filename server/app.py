@@ -12,7 +12,9 @@ load_dotenv()
 
 
 app = Flask(__name__)
-CORS(app)
+# CORS(app) -> replace with:
+CORS(app, supports_credentials=True, resources={r"/*": {"origins": "http://localhost:5173"}})
+
 bcrypt=Bcrypt(app)
 app.secret_key = os.getenv("SECRET_KEY", "dev_secret_key_123")
 app.permanent_session_lifetime=timedelta(minutes=5)
@@ -144,6 +146,12 @@ def signin():
     cursor.execute("UPDATE STUDENT_INSTITUTIONS SET last_login=%s WHERE email=%s", (datetime.now(timezone.utc), email))
     db.commit()
     return jsonify(ok=True, message="signin successful"), 200
+
+@app.post("/api/auth/signout")
+def signout():
+    session.clear()
+    return jsonify(ok=True), 200
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

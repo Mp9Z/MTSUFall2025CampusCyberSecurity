@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { saveLogin } from '../authState' 
 import '../styles/auth.css'
 function ShieldLogo() {
   return (
@@ -37,11 +38,13 @@ export default function Auth(){
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ email, password }),
+        credentials: 'include', // include cookies
       })
       const data = await res.json().catch(()=>({}))
       if(!res.ok){
         throw new Error(data.message || 'Sign in failed')
       }
+      saveLogin({email})
       navigate('/dashboard', { replace: true })
     }catch(err){
       setError(err.message)
