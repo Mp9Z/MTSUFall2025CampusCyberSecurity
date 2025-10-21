@@ -72,7 +72,7 @@ export default function Header() {
               </NavLink>
               <button
                 onClick={handleLogout}
-                className={`${base} bg-red-50 text-red-600 hover:bg-red-100`}
+                className={`${base} bg-red-500 text-white hover:bg-red-800 hover:text-white`}
               >
                 Logout
               </button>
