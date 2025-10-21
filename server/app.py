@@ -89,6 +89,8 @@ def signup():
     # Basic validation
     if not all([student_id, name, email, password, institution_name]):
         return jsonify(message="Missing required fields"), 400
+    if not valid_password(password):
+        return jsonify(message="Password must include at least 8 characters, one uppercase, one lowercase, one digit, and one special character"), 400
 
     # Check institution exists
     cursor.execute("SELECT * FROM INSTITUTIONS WHERE institution_name = %s", (institution_name,))
