@@ -10,21 +10,21 @@ export default function Header() {
       {/* full width header row */}
       <div className="w-full px-6 py-3 flex items-center justify-between gap-4 flex-wrap">
         <NavLink
-  to="/"
-  end
-  aria-label="Go to Home"
-  title="Home"
-  className="inline-flex items-center gap-3 p-1 -m-1"
->
-  <img
-    src="/logo.png"
-    alt="Campus Cybersecurity"
-    className="h-11 w-auto block cursor-pointer"
-  />
-  {/* Optional visible title next to logo:
-  <span className="text-lg font-bold">Campus Cybersecurity</span>
-  */}
-</NavLink>
+            to="/"
+            end
+            aria-label="Go to Home"
+            title="Home"
+            className="inline-flex items-center gap-3 p-1 -m-1"
+        >
+        <img
+            src="/logo.png"
+            alt="Campus Cybersecurity"
+            className="h-11 w-auto block cursor-pointer"
+        />
+            {/* Optional visible title next to logo:
+            <span className="text-lg font-bold">Campus Cybersecurity</span>
+            */}
+        </NavLink>
 
 
         <nav className="flex items-center gap-2">
