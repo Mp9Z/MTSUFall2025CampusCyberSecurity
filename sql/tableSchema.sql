@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS STUDENT_INSTITUTIONS;
 CREATE TABLE INSTITUTIONS (
     institution_id INT PRIMARY KEY AUTO_INCREMENT,
     institution_name VARCHAR(255) NOT NULL UNIQUE,
-    primary_domain VARCHAR(255) NOT NULL UNIQUE, 
+    primary_domain VARCHAR(255) NOT NULL UNIQUE,
     student_table VARCHAR(255) NOT NULL UNIQUE,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     institution_type ENUM('highschool', 'university', 'company') NOT NULL,
@@ -22,12 +22,12 @@ CREATE TABLE STUDENT_INSTITUTIONS(
     name VARCHAR(100) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
 
-    --course progress tracking
+    -- course progress tracking
     state_json JSON NULL,
     course_completed BOOLEAN NOT NULL DEFAULT FALSE,
     last_login TIMESTAMP NULL DEFAULT NULL,
 
-    --optional, id verification used by companies only
+    -- optional, id verification used by companies only
     ssn_or_taxid VARCHAR(20) NULL,                  -- can use SSN or TaxID
     id_type ENUM('SSN', 'TaxID') NULL,
 
