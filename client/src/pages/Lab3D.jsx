@@ -19,7 +19,7 @@ function DormModel({ url, scale = 1, position = [0, 0, 0], rotation = [0, 0, 0] 
   )
 }
 // Optional: Preload so it’s cached before navigating to the page
-useGLTF.preload('/models/dorm.glb')
+useGLTF.preload('/models/dorm3.glb')
 
 export default function Lab3D() {
   return (
@@ -32,7 +32,7 @@ export default function Lab3D() {
         {/* Keep camera framing sane as the model loads/changes */}
         <Bounds fit clip observe margin={1.2}>
           <Suspense fallback={<Html center>Loading 3D model…</Html>}>
-            <DormModel url="/models/dorm.glb" scale={1} />
+            <DormModel url="/models/dorm3.glb" scale={2} />
           </Suspense>
         </Bounds>
 
