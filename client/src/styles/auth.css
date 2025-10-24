@@ -1,51 +1,101 @@
+/* ---------- Light defaults ---------- */
 :root{
   --cs-navy:#0b3b66;
-  --cs-text:#0f172a;        /* slate-900 */
-  --cs-muted:#64748b;       /* slate-500 */
-  --cs-border:#e2e8f0;      /* slate-200 */
+  --cs-text:#0f172a;
+  --cs-muted:#64748b;
+  --cs-border:#e2e8f0;
   --cs-bg:#ffffff;
-  --cs-accent:#f59e0b;      /* amber-500 */
-  --cs-accent-hover:#d97706;/* amber-600 */
+  --cs-card:#ffffff;
+  --cs-accent:#f59e0b;
+  --cs-accent-hover:#d97706;
   --cs-input-bg:#fff;
+  --cs-error:#b91c1c;
+  --cs-error-bg:#fee2e2;
+  --cs-error-br:#fecaca;
+  
 }
 
-.auth-wrap{
-  min-height: 72vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding: 24px;
-  background: #f8fafc; /* slate-50 */
+/* ---------- HackTheBox theme (toggle via .htb) ---------- */
+.auth-wrap.htb{
+  --cs-text:#e5e7eb;
+  --cs-muted:#94a3b8;
+  --cs-border:#1f2937;
+  --cs-bg:#0b0f14;
+  --cs-card:#0f1620;
+  --cs-input-bg:#0b1119;
+  --cs-accent:#818CF8;
+  --cs-accent-hover:#818CF8;
+  --cs-navy:#818CF8;
 }
 
+/* ---------- Page wrapper ---------- */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start; /* ⬅️ push content to top */
+  justify-content: center;
+  padding: 100px 24px 24px; /* ⬅️ top padding creates the space */
+}
+
+.auth-wrap.htb {
+  background:
+    radial-gradient(800px 400px at 70% -10%, rgba(99,102,241,0.20), transparent),
+    radial-gradient(700px 400px at 0% 110%, rgba(79,70,229,0.18), transparent),
+    #0F172A; /* this is bg-slate-900 */
+}
+
+.auth-wrap.htb::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(transparent 23px, rgba(190, 2, 2, 0.05) 24px),
+    linear-gradient(90deg, transparent 23px, rgba(255,255,255,0.05) 24px);
+  background-size: 24px 24px;
+  opacity:.18;
+  pointer-events:none;
+}
+
+/* ---------- Card ---------- */
 .auth-card{
   width: 360px;
   max-width: 92vw;
-  background: var(--cs-bg);
+  background: var(--cs-card);
   border:1px solid var(--cs-border);
   border-radius: 16px;
   box-shadow: 0 10px 25px rgba(2,8,23,.08);
   padding: 24px 22px;
+  position: relative;
+}
+.auth-wrap.htb .auth-card{
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.45),
+    0 0 0 1px rgba(159,239,0,.05);
 }
 
-.brand{
-  display:flex; align-items:center; gap:10px; margin-bottom: 18px;
-}
-.brand svg{
-  width:28px; height:28px;
-}
-.brand-title{
-  font-weight: 800; letter-spacing:.2px; color: var(--cs-navy); font-size: 22px;
+/* ---------- Brand ---------- */
+.brand{ display:flex; align-items:center; gap:10px; margin-bottom: 18px; }
+.brand-title{ font-weight: 800; letter-spacing:.2px; color: var(--cs-navy); font-size: 22px; }
+
+/* Shield adapts to theme via CSS vars */
+.shield-logo{ width:28px; height:28px; display:block; }
+.shield-logo path:first-child{ fill: var(--cs-card); }
+.shield-logo path:last-child{
+  stroke: var(--cs-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(159,239,0,.35));
 }
 
+/* Title */
+.auth-title{ font-size:16px; margin:0 0 12px; color: var(--cs-text); }
+
+/* ---------- Labels / Inputs ---------- */
 .form-label{
   font-size: 12px; color: var(--cs-muted); margin-bottom:6px; display:block;
 }
 
-.input-wrap{
-  position: relative;
-  display:flex; align-items:center;
-}
+.input-wrap{ position: relative; display:flex; align-items:center; }
 .input-icon{
   position:absolute; left:10px; top:50%; transform: translateY(-50%);
   color: var(--cs-muted);
@@ -57,51 +107,79 @@
   border:1px solid var(--cs-border);
   border-radius:10px;
   background: var(--cs-input-bg);
+  color: var(--cs-text);
   outline: none;
+  transition: box-shadow .18s ease, border-color .18s ease, background .18s ease;
 }
+.input::placeholder{ color: rgba(148,163,184,.8); }
 .input:focus{
-  border-color:#94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.25);
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 0 3px rgba(139, 0, 239, 0.28), 0 0 16px rgba(22, 0, 222, 0.18);
 }
 
+/* show/hide button */
 .show-btn{
   position:absolute; right:8px; top:50%; transform:translateY(-50%);
   background:none; border:none; font-size:12px; color: var(--cs-navy); cursor:pointer;
+  padding: 2px 6px; border-radius: 6px;
 }
+.show-btn:hover{
+  background: rgba(159,239,0,.10);
+  color: var(--cs-accent);
+}å
 
+/* ---------- Links / Rows ---------- */
 .row-between{
   display:flex; align-items:center; justify-content:space-between;
   margin-top: 8px; margin-bottom: 14px;
 }
 .link{
   color: var(--cs-navy); text-decoration:none; font-size: 12px;
+  transition: color .15s ease, text-shadow .15s ease;
 }
-.link:hover{ text-decoration: underline; }
+.link:hover{
+  text-decoration: underline;
+  color: var(--cs-accent);
+  text-shadow: 0 0 10px rgba(159,239,0,.24);
+}
 
+/* ---------- Primary button ---------- */
 .primary{
   width:100%;
   padding: 10px 14px;
   background: var(--cs-accent);
-  color:#fff; font-weight:700; border:none; border-radius:10px;
+  color:#0a0a0a; font-weight:800; border:none; border-radius:10px;
   cursor:pointer;
+  transition: filter .15s ease, transform .04s ease, box-shadow .18s ease;
+  
 }
-.primary:hover{ background: var(--cs-accent-hover); }
+.primary:hover{
+  background: var(--cs-accent-hover);
+  filter: brightness(1.02);
+  
+}
+.primary:active{ transform: translateY(1px); }
+.primary:disabled{
+  opacity:.7; cursor:not-allowed; filter:none; box-shadow:none;
+}
 
+/* ---------- Checkbox (optional) ---------- */
 .checkbox{
   display:flex; gap:10px; align-items:center; font-size: 13px; color: var(--cs-text);
-  border:1px solid var(--cs-border); padding:10px; border-radius:10px; background:#fff;
+  border:1px solid var(--cs-border); padding:10px; border-radius:10px; background:var(--cs-input-bg);
   margin-top: 14px;
 }
 
-.divider{
-  height:1px; background: var(--cs-border); margin: 16px 0;
-}
-
-.center-note{
-  text-align:center; font-size: 13px; color: var(--cs-muted);
-}
+/* ---------- Dividers / Notes ---------- */
+.divider{ height:1px; background: var(--cs-border); margin: 16px 0; }
+.center-note{ text-align:center; font-size: 13px; color: var(--cs-muted); }
 .center-note .link{ font-size: 13px; }
 
+/* ---------- Error ---------- */
 .error{
-  color:#b91c1c; background:#fee2e2; border:1px solid #fecaca;
+  color:#fecaca; background:#7f1d1d; border:1px solid #ef4444;
   padding:8px 10px; border-radius:8px; font-size:12px; margin-bottom:10px;
+}
+.auth-wrap:not(.htb) .error{
+  color:#b91c1c; background:#fee2e2; border:1px solid #fecaca;
 }

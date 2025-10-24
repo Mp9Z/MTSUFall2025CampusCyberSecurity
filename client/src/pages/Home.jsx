@@ -4,10 +4,13 @@ import { Link } from "react-router-dom";
 const brandGradient =
   "bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent";
 
+/** Global container: center + cap content at 1400px with comfy side padding */
+const container = "mx-auto w-full max-w-[1400px] px-6 xl:px-8";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-slate-900 text-slate-100 overflow-x-hidden">
-      <div className="max-w-screen mx-auto px-0">
+      <div className="w-full">
         {/* ===== HERO (dark with video bg + feathered edges) ===== */}
         <section className="relative min-h-[80vh] w-full overflow-hidden">
           {/* VIDEO — full width */}
@@ -36,7 +39,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_60rem_at_50%_-20%,rgba(99,102,241,0.20),transparent)]" />
 
           {/* CONTENT (centered, with top margin to move it down) */}
-          <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pt-28 pb-16 md:pt-62 md:pb-20 xl:px-8">
+          <div className={`relative z-10 ${container} pt-28 pb-16 md:pt-70 md:pb-20`}>
             <div className="grid items-center gap-8 lg:grid-cols-2">
               {/* Left: Copy */}
               <div className="space-y-6">
@@ -95,7 +98,7 @@ export default function Home() {
           aria-label="Trusted by"
           className="border-slate-800/60 bg-slate-900/40"
         >
-          <div className="mx-auto max-w-screen-xl py-6">
+          <div className={`${container} py-6`}>
             <p className="text-center text-xs font-medium uppercase tracking-wider text-slate-400">
               Trusted by students and faculty at
             </p>
@@ -113,8 +116,8 @@ export default function Home() {
         </section>
 
         {/* ===== ABOUT / VALUE PROP (dark) ===== */}
-        <section aria-labelledby="about" className="bg-slate-900 py-16 mx-16">
-          <div className="mx-auto max-w-[1400px] px-6 py-16">
+        <section aria-labelledby="about" className="bg-slate-900 py-16">
+          <div className={`${container} py-16`}>
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               {/* Left copy */}
               <div>
@@ -173,7 +176,7 @@ export default function Home() {
                   <img
                     src="/hero2.png"
                     alt="Security modules illustration"
-                    className="mx-auto w-full max-w-x"
+                    className="mx-auto w-full max-w-full"
                   />
                 </div>
                 <div className="pointer-events-none absolute -left-6 -top-6 h-20 w-20 rounded-full bg-indigo-900/30 blur-2xl" />
@@ -189,7 +192,7 @@ export default function Home() {
           aria-labelledby="flow"
           className="border-t border-slate-800/60 bg-slate-900/30"
         >
-          <div className="mx-auto max-w-screen-2xl py-16">
+          <div className={`${container} py-16`}>
             <h2
               id="flow"
               className="text-2xl font-bold sm:text-3xl text-slate-100"
@@ -218,7 +221,7 @@ export default function Home() {
 
         {/* ===== FEATURED MODULES ===== */}
         <section aria-labelledby="courses" className="bg-slate-900">
-          <div className="mx-auto max-w-screen-2xl py-16">
+          <div className={`${container} py-16`}>
             <div className="flex items-end justify-between">
               <h2
                 id="courses"
@@ -264,7 +267,7 @@ export default function Home() {
         {/* ===== CTA (dark purple glow) ===== */}
         <section className="relative overflow-hidden rounded-[1.5rem] my-8">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_60rem_at_50%_-10%,rgba(99,102,241,0.12),transparent)]" />
-          <div className="mx-auto max-w-screen-2xl py-16">
+          <div className={`${container} py-16`}>
             <div className="flex flex-col items-start gap-6 rounded-2xl border border-slate-800/60 bg-gradient-to-b from-slate-900/80 to-slate-800/60 p-8 backdrop-blur">
               <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Ready to launch on your campus?
@@ -293,7 +296,7 @@ export default function Home() {
 
         {/* ===== FOOTER ===== */}
         <footer className="bg-slate-900 border-t border-slate-800/60">
-          <div className="mx-auto max-w-screen-2xl py-12">
+          <div className={`${container} py-12`}>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <FooterCol
                 title="Product"
@@ -376,7 +379,9 @@ function Feature({ title, desc, tone = "indigo" }) {
 
   return (
     <div className="group rounded-2xl border border-slate-800/60 bg-slate-800/40 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:ring-2 hover:ring-violet-800">
-      <div className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${toneMap}`}>
+      <div
+        className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${toneMap}`}
+      >
         <span className="text-base">★</span>
       </div>
       <p className="font-semibold text-slate-100">{title}</p>

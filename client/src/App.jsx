@@ -5,6 +5,8 @@ import Auth from './pages/Auth.jsx'        // Sign In
 import Signup from './pages/signup.jsx'    // ⬅️ New
 import Lab3D from './pages/Lab3D.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Account from "./pages/Account";
+import Settings from "./pages/Settings";
 
 export default function App() {
   return (
@@ -15,6 +17,8 @@ export default function App() {
         <Route path="/auth/signup" element={<Signup />} />        {/* Sign Up */}
         <Route path="/lab3d" element={<Lab3D />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/settings" element={<Settings />} />
 
       </Route>
     </Routes>
