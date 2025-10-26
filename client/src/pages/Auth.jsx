@@ -43,7 +43,7 @@ export default function Auth(){
     setError('')
     try{
       setLoading(true)
-      const res = await fetch('http://127.0.0.1:5000/api/auth/signin', {
+      const res = await fetch('/api/auth/signin', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ email, password }),
@@ -53,7 +53,7 @@ export default function Auth(){
       if(!res.ok){
         throw new Error(data.message || 'Sign in failed')
       }
-      saveLogin({email})
+      saveLogin(data.user)
       navigate('/dashboard', { replace: true })
     }catch(err){
       setError(err.message)
