@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+
 /** Utility: brand gradient for headings/text accents (bright on dark) */
 const brandGradient =
   "bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent";
@@ -202,18 +203,18 @@ export default function Home() {
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
               <Step
                 n="1"
-                title="Connect & brand"
-                desc="SSO, theming, and starter pathways."
+                title="Join for Free"
+                desc="Sign up with your school or institution email."
               />
               <Step
                 n="2"
-                title="Assign modules"
-                desc="Target by course, dorm, or cohort."
+                title="Progress Through Modules"
+                desc="Learn through a short, interactive cybersecurity lesson."
               />
               <Step
                 n="3"
-                title="Measure & improve"
-                desc="Analytics, exports, iterate each term."
+                title="Complete Quiz & Download Certificate"
+                desc="Complete knowledge check & download your certificate."
               />
             </div>
           </div>
@@ -241,26 +242,24 @@ export default function Home() {
               <CourseCard
                 to="/courses/phishing-awareness"
                 emoji="🎣"
-                title="Phishing Awareness"
-                desc="Simulated emails, red flags, reporting drills."
+                title="Foundations of Cybersecurity"
+                desc="Core principles, frameworks, best practices."
               />
               <CourseCard
                 to="/courses/password-security"
                 emoji="🔐"
-                title="Password Security"
-                desc="MFA, passphrases, manager best practices."
+                title="Threat Analysis and Modeling"
+                desc="Identify, assess, prioritize threats."
               />
               <CourseCard
                 to="/courses/social-engineering"
                 emoji="🛡️"
-                title="Social Engineering Defense"
-                desc="Pretexting, tailgating, help-desk scripts."
+                title="Emerging Threats and Trends"
+                desc="Evolving risks, new attack vectors"
               />
             </div>
 
-            <p className="mt-10 text-xs text-slate-400">
-              HartComputing—Based in Nashville.
-            </p>
+          
           </div>
         </section>
 
@@ -270,7 +269,7 @@ export default function Home() {
           <div className={`${container} py-16`}>
             <div className="flex flex-col items-start gap-6 rounded-2xl border border-slate-800/60 bg-gradient-to-b from-slate-900/80 to-slate-800/60 p-8 backdrop-blur">
               <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Ready to launch on your campus?
+                Ready to launch your cyber journey?
               </h2>
               <p className="max-w-2xl text-slate-300">
                 Get a guided demo, see modules in action, and receive an
@@ -278,17 +277,12 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/contact"
+                  to="/auth/signup"
                   className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 px-5 py-3 font-semibold text-white shadow-lg hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-violet-400"
                 >
-                  Request a Demo
+                  Join for FREE
                 </Link>
-                <Link
-                  to="/docs/getting-started"
-                  className="inline-flex items-center justify-center rounded-xl border border-indigo-700/40 px-5 py-3 font-semibold text-indigo-200 hover:bg-indigo-900/30"
-                >
-                  View Docs
-                </Link>
+                
               </div>
             </div>
           </div>

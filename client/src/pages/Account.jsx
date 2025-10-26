@@ -50,39 +50,36 @@ export default function Account() {
   }, []);
 
   async function handleSaveProfile(e) {
-    e.preventDefault();
-    setErr(null);
-    setMsg(null);
-    setSavingProfile(true);
+  e.preventDefault();
+  setErr(null);
+  setMsg(null);
+  setSavingProfile(true);
 
-    try {
-      // --- Example: send multipart to update name + optional photo ---
-      // Adjust to your Flask routes as needed
-      const form = new FormData();
-      form.append("name", name);
-      if (photoFile) form.append("photo", photoFile);
+  try {
+    const form = new FormData();
+    form.append("name", name);
+    if (photoFile) form.append("photo", photoFile);
 
-      const resp = await fetch("http://127.0.0.1:5000/api/me", {
-        method: "PATCH",
-        credentials: "include",
-        body: form,
-      });
+    const resp = await fetch("/api/me", {
+      method: "PATCH",
+      credentials: "include",
+      body: form,
+    });
 
-      if (!resp.ok) throw new Error(`Profile update failed (${resp.status})`);
-      const updated = await resp.json(); // expect { name, email, photoUrl, ... }
+    if (!resp.ok) throw new Error(`Profile update failed (${resp.status})`);
+    const { user: updatedUser } = await resp.json();
 
-      // Update local auth user so Header refreshes
-      const local = getUser() || {};
-      const merged = { ...local, ...updated };
-      saveLogin(merged);
-      setMsg("Profile updated successfully.");
-      setPhotoFile(null);
-    } catch (e) {
-      setErr(e.message || "Profile update error.");
-    } finally {
-      setSavingProfile(false);
-    }
+    const local = getUser() || {};
+    saveLogin({ ...local, ...updatedUser }); // ✅ header updates immediately
+    setMsg("Profile updated successfully.");
+    setPhotoFile(null);
+  } catch (e) {
+    setErr(e.message || "Profile update error.");
+  } finally {
+    setSavingProfile(false);
   }
+}
+
 
   async function handleChangePassword(e) {
     e.preventDefault();
@@ -99,7 +96,7 @@ export default function Account() {
     }
     setSavingPw(true);
     try {
-      const resp = await fetch("http://127.0.0.1:5000/api/auth/change-password", {
+      const resp = await fetch("/api/auth/change-password", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -119,7 +116,7 @@ export default function Account() {
     setErr(null);
     setMsg(null);
     try {
-      const resp = await fetch("http://127.0.0.1:5000/api/certificates/latest", {
+      const resp = await fetch("/api/certificates/latest", {
         method: "GET",
         credentials: "include",
       });
